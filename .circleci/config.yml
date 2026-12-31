@@ -10,7 +10,7 @@ executors:
         default: 'small'
     working_directory: /tmp/storybook
     docker:
-      - image: cimg/node:22.20.0
+      - image: cimg/node:22.23.5
         environment:
           NODE_OPTIONS: --max_old_space_size=6144
           CYPRESS_CACHE_FOLDER: /tmp/storybook/.cache/Cypress
@@ -106,7 +106,7 @@ jobs:
             - .verdaccio-cache
   init-e2e:
     docker:
-      - image: cypress/included:cypress-13.17.0-node-22.13.0-chrome-131.0.6778.264-1-ff-134.0-edge-131.0.2903.112-1
+      - image: cimg/node:22.23.5-browsers
         environment:
           TERM: xterm
           CYPRESS_CACHE_FOLDER: /tmp/storybook/.cache/Cypress
